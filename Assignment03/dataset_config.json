@@ -1,0 +1,120 @@
+{
+    "source": "https://zenodo.org/records/8115559",
+    "datasets": [
+        "HDFS",
+        "BGL",
+        "Spirit"
+    ],
+    "training_sources": [
+        "HDFS",
+        "BGL"
+    ],
+    "unseen_target": "Spirit",
+    "window_size": 50,
+    "step_size": 50,
+    "train_ratio": 0.8,
+    "random_seed": 42,
+    "schemas": {
+        "HDFS": {
+            "file": "/content/Assignment03/data/zenodo/extracted/preprocessed/HDFS/HDFS.log_structured.csv",
+            "columns": [
+                "LineId",
+                "Date",
+                "Time",
+                "Pid",
+                "Level",
+                "Component",
+                "Content",
+                "EventId",
+                "EventTemplate",
+                "ParameterList"
+            ],
+            "size_mb": 2897.08
+        },
+        "BGL": {
+            "file": "/content/Assignment03/data/zenodo/extracted/preprocessed/BGL/BGL.log_structured.csv",
+            "columns": [
+                "LineId",
+                "Label",
+                "Timestamp",
+                "Date",
+                "Node",
+                "Time",
+                "NodeRepeat",
+                "Type",
+                "Component",
+                "Level",
+                "Content",
+                "EventId",
+                "EventTemplate",
+                "ParameterList"
+            ],
+            "size_mb": 1071.67
+        },
+        "Spirit": {
+            "file": "/content/Assignment03/data/zenodo/extracted/preprocessed/Spirit/Spirit.log_structured.csv",
+            "columns": [
+                "LineId",
+                "Label",
+                "Timestamp",
+                "Date",
+                "User",
+                "Month",
+                "Day",
+                "Time",
+                "Location",
+                "Content",
+                "EventId",
+                "EventTemplate",
+                "ParameterList"
+            ],
+            "size_mb": 1129.48
+        },
+        "HDFS_labels": {
+            "file": "/content/Assignment03/data/zenodo/extracted/preprocessed/HDFS/anomaly_label.csv",
+            "columns": [
+                "BlockId",
+                "Label"
+            ],
+            "size_mb": 17.77
+        }
+    },
+    "spirit_statistics": {
+        "total_log_entries": 5000000,
+        "total_complete_windows": 100000,
+        "discarded_tail_entries": 0,
+        "normal_windows_available": 64611,
+        "anomalous_windows_available": 35389,
+        "normal_windows_retained": 3000,
+        "anomalous_windows_retained": 3000,
+        "test_pool_size": 6000,
+        "window_size": 50,
+        "step_size": 50,
+        "sampling_seed": 42,
+        "used_for_training": false,
+        "used_for_validation": false
+    },
+    "fingerprints": {
+        "HDFS_train": {
+            "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/HDFS/train.pkl",
+            "sha256": "ae0a0f40a204349b7f1703e4663bf23484822a86de40dc61d2321bc7f4c3128f"
+        },
+        "HDFS_test": {
+            "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/HDFS/test.pkl",
+            "sha256": "f99db2a44c463787ba166380bb9133277105aa8e2b4a36c783496332c0ff3600"
+        },
+        "BGL_train": {
+            "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/BGL/train.pkl",
+            "sha256": "dd6d2e37cdafe1478a3a2974ad5839103a37074217bd88b99d30ebd19492232c"
+        },
+        "BGL_test": {
+            "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/BGL/test.pkl",
+            "sha256": "2e21fac1480e388eb0c720c00bcbf3049fd6fa8983c4f5d722fd259dac368bd3"
+        },
+        "Spirit_test_pool": {
+            "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/Spirit/test.pkl",
+            "sha256": "ce885c60a668e59bac3dd85701e5ec2f8842f18d653ad2dca881f7b008469ce0"
+        }
+    },
+    "preprocessing_time_seconds": 563.27
+}

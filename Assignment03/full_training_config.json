@@ -1,0 +1,72 @@
+{
+    "anomaly_ratio": 0.1,
+    "checkpoint_selection": "final_epoch",
+    "dropout": 0.1,
+    "early_stopping": false,
+    "effective_batch_size": 32,
+    "epochs": 3,
+    "eval_batch_size": 16,
+    "experiments": {
+        "E1": {
+            "name": "HDFS Baseline",
+            "normalized": false,
+            "source": "HDFS"
+        },
+        "E2": {
+            "name": "HDFS + Semantic Normalization",
+            "normalized": true,
+            "source": "HDFS"
+        },
+        "E3": {
+            "name": "BGL Baseline",
+            "normalized": false,
+            "source": "BGL"
+        },
+        "E4": {
+            "name": "Multi-Source Training",
+            "normalized": false,
+            "source": "MULTI"
+        },
+        "E5": {
+            "name": "Multi-Source + Semantic Normalization",
+            "normalized": true,
+            "source": "MULTI"
+        }
+    },
+    "gradient_accumulation": 2,
+    "intervention_position": "first_token",
+    "layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+    ],
+    "learning_rate": 0.0001,
+    "max_gradient_norm": 1.0,
+    "max_length": 510,
+    "method": "LoReFT",
+    "model": "roberta-base",
+    "optimizer": "AdamW",
+    "precision": "float32",
+    "rank": 8,
+    "scheduler": "linear",
+    "seed": 42,
+    "target_used_for_training": false,
+    "target_used_for_validation": false,
+    "test_samples_per_dataset": 3000,
+    "train_batch_size": 16,
+    "training_loop": "custom_pytorch",
+    "training_samples": 2700,
+    "use_fast_tokenizer": false,
+    "validation_samples": 300,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.0
+}
