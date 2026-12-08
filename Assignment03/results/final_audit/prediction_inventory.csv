@@ -1,0 +1,16 @@
+Experiment,Dataset,Samples,Columns,File
+E1,HDFS,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E1_HDFS_predictions.csv
+E1,BGL,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E1_BGL_predictions.csv
+E1,Spirit,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E1_Spirit_predictions.csv
+E2,HDFS,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E2_HDFS_predictions.csv
+E2,BGL,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E2_BGL_predictions.csv
+E2,Spirit,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E2_Spirit_predictions.csv
+E3,HDFS,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E3_HDFS_predictions.csv
+E3,BGL,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E3_BGL_predictions.csv
+E3,Spirit,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E3_Spirit_predictions.csv
+E4,HDFS,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E4_HDFS_predictions.csv
+E4,BGL,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E4_BGL_predictions.csv
+E4,Spirit,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E4_Spirit_predictions.csv
+E5,HDFS,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E5_HDFS_predictions.csv
+E5,BGL,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E5_BGL_predictions.csv
+E5,Spirit,3000,"Experiment, Test_Dataset, sample_id, label, prediction, anomaly_probability",E5_Spirit_predictions.csv

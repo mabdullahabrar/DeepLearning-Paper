@@ -1,0 +1,80 @@
+Verification,Status,Details
+Local project directory exists,PASS,
+Google Drive directory exists,PASS,
+E1 — Epoch 1 checkpoint,PASS,2.84 MB
+E1 — Epoch 2 checkpoint,PASS,2.84 MB
+E1 — Epoch 3 checkpoint,PASS,2.84 MB
+E2 — Epoch 1 checkpoint,PASS,2.84 MB
+E2 — Epoch 2 checkpoint,PASS,2.84 MB
+E2 — Epoch 3 checkpoint,PASS,2.84 MB
+E3 — Epoch 1 checkpoint,PASS,2.84 MB
+E3 — Epoch 2 checkpoint,PASS,2.84 MB
+E3 — Epoch 3 checkpoint,PASS,2.84 MB
+E4 — Epoch 1 checkpoint,PASS,2.84 MB
+E4 — Epoch 2 checkpoint,PASS,2.84 MB
+E4 — Epoch 3 checkpoint,PASS,2.84 MB
+E5 — Epoch 1 checkpoint,PASS,2.84 MB
+E5 — Epoch 2 checkpoint,PASS,2.84 MB
+E5 — Epoch 3 checkpoint,PASS,2.84 MB
+All 15 expected checkpoints available,PASS,Found 15/15
+E1 — HDFS predictions,PASS,"3,000 prediction records"
+E1 — BGL predictions,PASS,"3,000 prediction records"
+E1 — Spirit predictions,PASS,"3,000 prediction records"
+E2 — HDFS predictions,PASS,"3,000 prediction records"
+E2 — BGL predictions,PASS,"3,000 prediction records"
+E2 — Spirit predictions,PASS,"3,000 prediction records"
+E3 — HDFS predictions,PASS,"3,000 prediction records"
+E3 — BGL predictions,PASS,"3,000 prediction records"
+E3 — Spirit predictions,PASS,"3,000 prediction records"
+E4 — HDFS predictions,PASS,"3,000 prediction records"
+E4 — BGL predictions,PASS,"3,000 prediction records"
+E4 — Spirit predictions,PASS,"3,000 prediction records"
+E5 — HDFS predictions,PASS,"3,000 prediction records"
+E5 — BGL predictions,PASS,"3,000 prediction records"
+E5 — Spirit predictions,PASS,"3,000 prediction records"
+All 15 test prediction files readable,PASS,Found 15/15
+assignment02_baseline_configs.json,PASS,Valid JSON
+dataset_config.json,PASS,Valid JSON
+experiments.json,PASS,Valid JSON
+full_training_config.json,PASS,Valid JSON
+model_config.json,PASS,Valid JSON
+normalization_config.json,PASS,Valid JSON
+storage_config.json,PASS,Valid JSON
+HDFS_train sample count,PASS,"2,700/2,700"
+HDFS_train binary labels,PASS,
+HDFS_train anomaly distribution,PASS,270 anomalies
+HDFS_val sample count,PASS,300/300
+HDFS_val binary labels,PASS,
+HDFS_val anomaly distribution,PASS,30 anomalies
+HDFS_test sample count,PASS,"3,000/3,000"
+HDFS_test binary labels,PASS,
+HDFS_test anomaly distribution,PASS,300 anomalies
+BGL_train sample count,PASS,"2,700/2,700"
+BGL_train binary labels,PASS,
+BGL_train anomaly distribution,PASS,270 anomalies
+BGL_val sample count,PASS,300/300
+BGL_val binary labels,PASS,
+BGL_val anomaly distribution,PASS,30 anomalies
+BGL_test sample count,PASS,"3,000/3,000"
+BGL_test binary labels,PASS,
+BGL_test anomaly distribution,PASS,300 anomalies
+MULTI_train sample count,PASS,"2,700/2,700"
+MULTI_train binary labels,PASS,
+MULTI_train anomaly distribution,PASS,270 anomalies
+MULTI_val sample count,PASS,300/300
+MULTI_val binary labels,PASS,
+MULTI_val anomaly distribution,PASS,30 anomalies
+Spirit_test sample count,PASS,"3,000/3,000"
+Spirit_test binary labels,PASS,
+Spirit_test anomaly distribution,PASS,300 anomalies
+Experimental results DataFrame available,PASS,15 result records
+E1 training history available,PASS,
+E2 training history available,PASS,
+E3 training history available,PASS,
+E4 training history available,PASS,
+E5 training history available,PASS,
+Figures available,PASS,17 non-empty files
+Tables available,PASS,24 non-empty files
+Training logs available,PASS,7 non-empty files
+Prediction files available,PASS,15 non-empty files
+Threshold selection artifacts available,PASS,36 matching files

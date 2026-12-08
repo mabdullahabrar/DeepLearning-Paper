@@ -1,0 +1,4 @@
+Split,Original,Normalized
+HDFS_train,PacketResponder <*> <*> Exception java.net.SocketTimeoutException: <*> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=/<*> remote=/<*>],packetresponder <*> <*> exception java.network.sockettimeoutexception: <*> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.socketchannel[connected local=/<*> remote=/<*>]
+BGL_train,job <*> timed out. Block freed.,job <*> timeout. block freed.
+BGL_train,BGLMaster has been started: .<*> --consoleport 32035 --configfile bglmaster.init --autorestart y,bglmaster has been started: .<*> --consoleport 32035 --configfile bglmaster.initialization --autorestart y

@@ -1,0 +1,147 @@
+{
+    "case_standardization": "lowercase",
+    "method": "Rule-based semantic log normalization",
+    "preserve_event_order": true,
+    "preserve_labels": true,
+    "protected_terms": [
+        "not",
+        "no",
+        "never",
+        "without",
+        "failed",
+        "failure",
+        "error",
+        "fatal",
+        "denied",
+        "invalid",
+        "unable",
+        "corrupt",
+        "timeout",
+        "success",
+        "successful",
+        "successfully",
+        "completed",
+        "recovered",
+        "normal",
+        "abnormal"
+    ],
+    "rules": [
+        {
+            "pattern": "\\berr\\b",
+            "replacement": "error"
+        },
+        {
+            "pattern": "\\bwarn\\b",
+            "replacement": "warning"
+        },
+        {
+            "pattern": "\\bcrit\\b",
+            "replacement": "critical"
+        },
+        {
+            "pattern": "\\bauth\\b",
+            "replacement": "authentication"
+        },
+        {
+            "pattern": "\\bconfig\\b",
+            "replacement": "configuration"
+        },
+        {
+            "pattern": "\\bconn\\b",
+            "replacement": "connection"
+        },
+        {
+            "pattern": "\\balloc\\b",
+            "replacement": "allocation"
+        },
+        {
+            "pattern": "\\bdealloc\\b",
+            "replacement": "deallocation"
+        },
+        {
+            "pattern": "\\binit\\b",
+            "replacement": "initialization"
+        },
+        {
+            "pattern": "\\brecv\\b",
+            "replacement": "receive"
+        },
+        {
+            "pattern": "\\bmsg\\b",
+            "replacement": "message"
+        },
+        {
+            "pattern": "\\breq\\b",
+            "replacement": "request"
+        },
+        {
+            "pattern": "\\bresp\\b",
+            "replacement": "response"
+        },
+        {
+            "pattern": "\\baddr\\b",
+            "replacement": "address"
+        },
+        {
+            "pattern": "\\bmem\\b",
+            "replacement": "memory"
+        },
+        {
+            "pattern": "\\bproc\\b",
+            "replacement": "process"
+        },
+        {
+            "pattern": "\\bdev\\b",
+            "replacement": "device"
+        },
+        {
+            "pattern": "\\bnet\\b",
+            "replacement": "network"
+        },
+        {
+            "pattern": "\\bnum\\b",
+            "replacement": "number"
+        },
+        {
+            "pattern": "\\btimed\\s+out\\b",
+            "replacement": "timeout"
+        },
+        {
+            "pattern": "\\btime[\\s-]+out\\b",
+            "replacement": "timeout"
+        },
+        {
+            "pattern": "\\bunsuccessful\\b",
+            "replacement": "failed"
+        },
+        {
+            "pattern": "\\bunsuccessfully\\b",
+            "replacement": "failed"
+        },
+        {
+            "pattern": "\\bread[\\s-]+only\\b",
+            "replacement": "read only"
+        },
+        {
+            "pattern": "\\bwrite[\\s-]+only\\b",
+            "replacement": "write only"
+        },
+        {
+            "pattern": "\\bi\\s*/\\s*o\\b",
+            "replacement": "i/o"
+        },
+        {
+            "pattern": "\\binput\\s*/\\s*output\\b",
+            "replacement": "i/o"
+        },
+        {
+            "pattern": "\\bout[\\s-]+of[\\s-]+memory\\b",
+            "replacement": "out of memory"
+        }
+    ],
+    "uses_target_labels_for_fitting": false,
+    "uses_target_vocabulary_for_fitting": false,
+    "variable_placeholder_remasking": false,
+    "version": "1.0",
+    "whitespace_standardization": true
+}

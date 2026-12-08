@@ -1,0 +1,23 @@
+{
+    "completed_experiments": 5,
+    "completed_evaluations": 15,
+    "majority_class_accuracy_reference": 0.9,
+    "primary_metric": "Binary F1",
+    "best_spirit_f1_experiment": "E4",
+    "best_spirit_f1": 0.0066006600660066,
+    "best_spirit_auroc_experiment": "E5",
+    "best_spirit_auroc": 0.7844037037037037,
+    "best_spirit_auprc_experiment": "E5",
+    "best_spirit_auprc": 0.2656645114057742,
+    "E5_vs_E1_AUROC_absolute_change": 0.06765432098765434,
+    "E5_vs_E1_AUROC_relative_change_pct": 9.43904837856785,
+    "E5_vs_E1_AUPRC_absolute_change": 0.05975383330280909,
+    "E5_vs_E1_AUPRC_relative_change_pct": 29.01929800499678,
+    "E5_vs_E1_F1_absolute_change": -0.0064935064935064,
+    "tokenization_audit_completed": true,
+    "test_threshold_optimization_performed": false,
+    "models_retrained": false,
+    "original_results_modified": false,
+    "follow_up_analysis_status": "exploratory",
+    "recommended_next_step": "Source-validation-only threshold selection"
+}

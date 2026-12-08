@@ -1,0 +1,38 @@
+{
+    "HDFS_train": {
+        "samples": 2700,
+        "sha256": "68ed15b553af42f7994722863bc6c43d028d761350f80f46b1c865309ec89c1a"
+    },
+    "HDFS_val": {
+        "samples": 300,
+        "sha256": "f454cacc11d624924c91d786e681993a76c3b41c852620e0b61413dd9534414a"
+    },
+    "HDFS_test": {
+        "samples": 3000,
+        "sha256": "9dc53d9a244e59babc5721daa38182a69f68bd672d30d1b1a5135ffa6f4f11f2"
+    },
+    "BGL_train": {
+        "samples": 2700,
+        "sha256": "e74db9b4fd04ca26ea628f016f6e4a44a0c696080ec0e072fb5f8cd88a7212e7"
+    },
+    "BGL_val": {
+        "samples": 300,
+        "sha256": "645a8a92a16536aa9227c4cd394f777b0e084e4ef4010410ad90d75e7a29c830"
+    },
+    "BGL_test": {
+        "samples": 3000,
+        "sha256": "20138d633d6fe0cfe4ad82d238d4f8c29dd59967ae220b1d14e57889e174cd61"
+    },
+    "MULTI_train": {
+        "samples": 2700,
+        "sha256": "5ba129fdf6cee4197c409cc0301a4faaf4102425528c09665c1559702c1eb0c4"
+    },
+    "MULTI_val": {
+        "samples": 300,
+        "sha256": "20a50f2af4fcb29da8e295498b719d864cf2c4a37096d4b2f5c11fdead87d6b6"
+    },
+    "Spirit_test": {
+        "samples": 3000,
+        "sha256": "fcfd07f706b0a445bd73fad282e06a2f30a943259e5dcd9d12059d9fa844ec16"
+    }
+}

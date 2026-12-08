@@ -1,0 +1,16 @@
+{
+    "status": "completed",
+    "experiment_id": "E4",
+    "config_hash": "ccd557cb860e14d98d4e8809b7f07c0f7666bfe5ee52a01b688360dc68b29b94",
+    "experiment_hash": "d4f6ef3025a02a1a8145145111c78307463daefee07e0ecaae39b5812138eba2",
+    "epochs": 3,
+    "test_datasets": [
+        "HDFS",
+        "BGL",
+        "Spirit"
+    ],
+    "training_seconds": 595.9094715118408,
+    "peak_gpu_gb": 3.863983154296875,
+    "checkpoint": "/content/drive/MyDrive/DeepLearning_Assignment03/checkpoints/E4/epoch_3.pt",
+    "results_file": "/content/drive/MyDrive/DeepLearning_Assignment03/results/tables/E4_results.csv"
+}

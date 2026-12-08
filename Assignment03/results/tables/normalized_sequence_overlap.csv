@@ -1,0 +1,13 @@
+Training_Source,Compared_Split,Matching_Sequences,Compared_Samples,Overlap_Percentage
+HDFS,validation,253,300,84.3333
+HDFS,HDFS_test,2437,3000,81.2333
+HDFS,BGL_test,0,3000,0.0
+HDFS,Spirit_test,0,3000,0.0
+BGL,validation,237,300,79.0
+BGL,HDFS_test,0,3000,0.0
+BGL,BGL_test,1254,3000,41.8
+BGL,Spirit_test,0,3000,0.0
+MULTI,validation,244,300,81.3333
+MULTI,HDFS_test,2357,3000,78.5667
+MULTI,BGL_test,1234,3000,41.1333
+MULTI,Spirit_test,0,3000,0.0

@@ -1,0 +1,22 @@
+# Core dependencies
+# PyTorch: use the appropriate CUDA-enabled build
+torch
+transformers==4.45.1
+pyreft==0.0.8
+pyvene==0.1.6
+
+# Data processing and evaluation
+numpy
+pandas
+scikit-learn
+datasets
+
+# Visualization
+matplotlib
+seaborn
+
+# Utilities
+tqdm
+requests
+accelerate
+jupyter

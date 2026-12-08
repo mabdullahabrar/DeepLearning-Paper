@@ -1,0 +1,10 @@
+Split,Samples,Normal,Anomalous,Anomaly_Percentage
+HDFS_train,2700,2430,270,10.0
+HDFS_val,300,270,30,10.0
+HDFS_test,3000,2700,300,10.0
+BGL_train,2700,2430,270,10.0
+BGL_val,300,270,30,10.0
+BGL_test,3000,2700,300,10.0
+MULTI_train,2700,2430,270,10.0
+MULTI_val,300,270,30,10.0
+Spirit_test,3000,2700,300,10.0

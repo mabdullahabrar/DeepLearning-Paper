@@ -1,0 +1,22 @@
+{
+    "analysis_status": "exploratory_follow_up",
+    "threshold_selection_data": "Source validation only",
+    "checkpoint_epoch": 3,
+    "completed_experiments": 5,
+    "completed_test_comparisons": 15,
+    "best_adjusted_spirit_experiment": "E1",
+    "best_adjusted_spirit_f1": 0.283960092095165,
+    "E1_adjusted_spirit_f1": 0.283960092095165,
+    "E5_adjusted_spirit_f1": 0.27191413237924866,
+    "E5_vs_E1_adjusted_f1_difference": -0.012045959715916321,
+    "E5_default_spirit_f1": 0.0,
+    "E5_adjusted_spirit_precision": 0.29343629343629346,
+    "E5_adjusted_spirit_recall": 0.25333333333333335,
+    "E5_detected_anomalies": 76,
+    "E5_false_positives": 183,
+    "E5_spirit_auroc": 0.7844037037037037,
+    "E5_spirit_auprc": 0.26566451140577424,
+    "models_retrained": false,
+    "spirit_labels_used_for_threshold_selection": false,
+    "original_results_overwritten": false
+}

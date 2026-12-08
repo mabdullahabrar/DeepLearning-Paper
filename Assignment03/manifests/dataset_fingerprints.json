@@ -1,0 +1,22 @@
+{
+    "HDFS_train": {
+        "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/HDFS/train.pkl",
+        "sha256": "ae0a0f40a204349b7f1703e4663bf23484822a86de40dc61d2321bc7f4c3128f"
+    },
+    "HDFS_test": {
+        "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/HDFS/test.pkl",
+        "sha256": "f99db2a44c463787ba166380bb9133277105aa8e2b4a36c783496332c0ff3600"
+    },
+    "BGL_train": {
+        "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/BGL/train.pkl",
+        "sha256": "dd6d2e37cdafe1478a3a2974ad5839103a37074217bd88b99d30ebd19492232c"
+    },
+    "BGL_test": {
+        "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/BGL/test.pkl",
+        "sha256": "2e21fac1480e388eb0c720c00bcbf3049fd6fa8983c4f5d722fd259dac368bd3"
+    },
+    "Spirit_test_pool": {
+        "path": "/content/Assignment03/repositories/LogADReft/logs_dataset/Spirit/test.pkl",
+        "sha256": "ce885c60a668e59bac3dd85701e5ec2f8842f18d653ad2dca881f7b008469ce0"
+    }
+}

@@ -1,0 +1,6 @@
+Dataset,Split,Samples,Normal,Anomalous,Anomaly_Percentage,File_Size_MB
+HDFS,train,460048,446663,13385,2.91,884.47
+HDFS,test,115013,111560,3453,3.0,220.76
+BGL,train,75416,67995,7421,9.84,93.58
+BGL,test,18854,17465,1389,7.37,28.42
+Spirit,test_pool,6000,3000,3000,50.0,2.42

@@ -1,0 +1,41 @@
+{
+    "assignment": "Assignment 03",
+    "project": "Improving Cross-Dataset Generalization in Parameter-Efficient Log Anomaly Detection",
+    "timestamp": "2026-12-08T12:52:57.814700+00:00",
+    "experiments": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+    ],
+    "test_datasets": [
+        "HDFS",
+        "BGL",
+        "Spirit"
+    ],
+    "checkpoint_count": 15,
+    "test_prediction_count": 15,
+    "figure_count": 17,
+    "table_count": 24,
+    "threshold_artifact_count": 36,
+    "audit_checks": 79,
+    "passed_checks": 79,
+    "failed_checks": 0,
+    "audit_status": "PASS",
+    "model_retraining_performed": false,
+    "original_results_modified": false,
+    "limitations": [
+        "Experiments use a single random seed (42).",
+        "Training is restricted to sampled datasets.",
+        "All five controlled experiments use three epochs.",
+        "Assignment 02 and Assignment 03 use different experimental protocols.",
+        "Spirit sequences experience substantial truncation at the 510-token input limit.",
+        "Exact template sequences may recur across source training and evaluation splits.",
+        "Semantic normalization alone does not consistently improve cross-dataset performance.",
+        "E5 improves threshold-independent ranking metrics but does not achieve the highest binary F1.",
+        "Threshold selection is a follow-up analysis after initial evaluation.",
+        "Statistical significance across independent training runs has not been established.",
+        "Spirit evaluation uses a sampled subset with controlled 10% anomaly prevalence."
+    ]
+}

@@ -1,0 +1,4 @@
+Step,Loss,Accuracy,Gradient_Norm,Valid_Gradient_Tensors,Nonzero_Gradient_Tensors,Intervention_Gradient_Tensors,Classifier_Gradient_Tensors
+1,0.650220513343811,0.625,2.02496600151062,40,40,36,4
+2,0.704707145690918,0.375,2.2337892055511475,40,40,36,4
+3,0.6964458227157593,0.5,4.781592845916748,40,40,36,4

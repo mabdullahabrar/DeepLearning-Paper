@@ -1,0 +1,168 @@
+0013:     DataCollatorWithPadding,
+0014:     get_linear_schedule_with_warmup,
+0015:     set_seed,
+0016:     TrainingArguments,
+0017:     EarlyStoppingCallback,
+0018: )
+0019: from transformers.trainer_utils import EvalPrediction
+0020: import wandb
+0031: from pyreft import (
+0032:     TaskType,
+0033:     dataset,
+0034:     get_reft_model,
+0035:     ReftConfig,
+0036:     ReftTrainerForCausalLM, 
+0037:     ReftTrainerForSequenceClassification,
+0038:     NoreftIntervention,   # remove ortho.
+0039:     LoreftIntervention,
+0040:     ConsreftIntervention, # constant bias only
+0041:     LobireftIntervention, # low-rank bitfit reft
+0042:     DireftIntervention,   # direct edit reft
+0043:     NodireftIntervention, # remove ortho + direct edit reft <- this is like LoRA on time-step
+0059: 
+0060: device = "cuda" if torch.cuda.is_available() else "cpu"
+0061: residual_stream_component_mapping = {
+0062:     "robertaformaskedlm": "roberta.encoder.layer[%s].output"
+0063: }
+0064: dtype_mapping = {
+0065:     "float32": torch.float32,
+0066:     "float16": torch.float16,
+0069: }
+0070: intervention_mapping = {
+0071:     "NoreftIntervention": NoreftIntervention,
+0072:     "LoreftIntervention": LoreftIntervention,
+0073:     "ConsreftIntervention": ConsreftIntervention,
+0074:     "LobireftIntervention": LobireftIntervention,
+0075:     "DireftIntervention": DireftIntervention,
+0076:     "NodireftIntervention": NodireftIntervention,
+0100:     eval_dataset: str,
+0101:     save_model: bool,
+0102:     eval_batch_size: int,
+0103:     warmup_ratio: float,
+0104:     weight_decay: float,
+0105:     dropout: float,
+0106:     max_length: int,
+0107:     use_normalized_template: bool,
+0108:     allow_cls_grad: bool,
+0109:     metric_for_best_model: str,
+0110:     dtype: str,
+0140:         f"model: {model}, "
+0141:         f"layers: {layers}, rank: {rank}, "
+0142:         f"position: {position}, epoch: {epochs}, "
+0143:         f"max_length: {max_length}, allow_cls_grad: {allow_cls_grad}, "
+0144:         f"is_classification: {is_classification}, "
+0145:         f"dropout: {dropout}, "
+0146:         f"lr: {lr}, "
+0147:         f"warmup_ratio: {warmup_ratio}, "
+0148:         f"weight_decay: {weight_decay}, "
+0149:         f"batch_size: {batch_size}, "
+0150:         f"eval_batch_size: {eval_batch_size}, "
+0151:         f"scheduler: {schedule}, "
+0189:     # load tokenizer
+0190:     tokenizer = AutoTokenizer.from_pretrained(
+0191:         model_name,
+0192:         model_max_length=max_length,
+0193:         padding_side="right",
+0194:         use_fast=False,
+0195:     )
+0196:     if (tokenizer.unk_token == None and tokenizer.pad_token == None) or (is_classification and tokenizer.pad_token == None):
+0311:         peft_config = LoraConfig(
+0312:             r=lora_rank, lora_alpha=lora_alpha, #target_modules=lora_modules,
+0313:             layers_to_transform=lora_layers, use_rslora=True,
+0314:             lora_dropout=dropout, bias="none", task_type="CAUSAL_LM"
+0315:         )
+0316:         model = get_peft_model(model, peft_config)
+0317:     intervention_type = intervention_mapping[intervention_type]
+0318:         
+0340:             "low_rank_dimension": rank,
+0341:             "intervention": intervention_type(
+0342:                 embed_dim=config.hidden_size, low_rank_dimension=rank,
+0343:                 dropout=dropout, dtype=intervention_dtype, act_fn=act_fn, device=device,
+0344:                 add_bias=add_bias
+0345:             )
+0346:         } for l in layers]
+0347:         task_type=TaskType.SEQ_CLS
+0351:             "low_rank_dimension": rank,
+0352:             "intervention": intervention_type(
+0353:                 embed_dim=config.hidden_size, low_rank_dimension=rank,
+0354:                 dropout=dropout, dtype=intervention_dtype, act_fn=act_fn, device=device,
+0355:                 add_bias=add_bias
+0356:             )
+0357:         } for l in layers]
+0358:         task_type=TaskType.CAUSAL_LM
+0359:     
+0360:     reft_config = ReftConfig(representations=representations)
+0361:     if my_model is not None:
+0362:         reft_model = ReftModel.load(my_model, model)
+0363:         reft_model.set_device(model.device)
+0364:         print("Loaded model from", my_model)
+0365:     else:
+0366:         reft_model = get_reft_model(model, reft_config, set_device=not isinstance(dtype, str))
+0367:         print("Loaded model from HuggingFace")
+0368: 
+0369:     if use_lora:
+0370:         # you need to call this to re-enable lora grads!
+0371:         reft_model.model.enable_adapter_layers()
+0372:     reft_model.print_trainable_parameters()
+0373: 
+0374:     # for RoBERTa model and classification task, we enable gradients on the classifier head.
+0375:     # the parameter will be counted as well.
+0376:     if is_classification and allow_cls_grad:
+0377:         for param in reft_model.model.classifier.parameters():
+0378:             # reft_model with HF trainer will automatically pick up these params to optimize
+0379:             param.requires_grad = True
+0380: 
+0381:  
+0382:     # train enables dropout but no grads.
+0383:     # this line might not be necessary since HF trainer enables this by default.
+0384:     reft_model.model.train()
+0385:     n_params = reft_model.count_parameters(include_model=False)
+0386:     n_params_with_model = reft_model.count_parameters(include_model=True)
+0400:                 {"train/n_params": n_params, "train/n_params_with_model": n_params_with_model})
+0401: 
+0402:         # # training args
+0403:         training_args = TrainingArguments(
+0404:             output_dir=f"{output_dir}/{run_name}",
+0405:             run_name=run_name,
+0406:             num_train_epochs=epochs,
+0407:             per_device_train_batch_size=batch_size,
+0416:             logging_steps=logging_steps,
+0417:             lr_scheduler_type=schedule,
+0418:             learning_rate=lr,
+0419:             warmup_ratio=warmup_ratio,
+0420:             optim="adamw_torch",
+0421:             weight_decay=weight_decay,
+0422:             report_to="wandb" if is_wandb else "none",
+0423:             use_cpu=False if device == "cuda" else True,
+0427:         )
+0428: 
+0429:         # make trainer
+0430:         trainer_class = ReftTrainerForSequenceClassification \
+0431:             if is_classification else ReftTrainerForCausalLM
+0432:         trainer = trainer_class(
+0433:             model=reft_model,
+0434:             tokenizer=tokenizer,
+0435:             args=training_args,
+0522:     parser.add_argument('-max_n_eval_example', '--max_n_eval_example', type=int, default=None)
+0523:     parser.add_argument(
+0524:         '-type', '--intervention_type', type=str, 
+0525:         help='LoreftIntervention', default="LoreftIntervention")
+0526:     parser.add_argument('-gradient_accumulation_steps', '--gradient_accumulation_steps', type=int, default=4)
+0527:     parser.add_argument('-batch_size', '--batch_size', type=int, default=4)
+0528:     parser.add_argument('-eval_batch_size', '--eval_batch_size', type=int, default=4)
+0529:     parser.add_argument('-output_dir', '--output_dir', type=str, default="./results")
+0530:     parser.add_argument('-lr', '--lr', type=float, default=5e-3)
+0531:     parser.add_argument('-schedule', '--schedule', type=str, default='linear')
+0532:     parser.add_argument('-wu', '--warmup_ratio', type=float, default=0.00)
+0533:     parser.add_argument('-wd', '--weight_decay', type=float, default=0.00)
+0534:     parser.add_argument('-dropout', '--dropout', type=float, default=0.00)
+0535:     parser.add_argument('-act_fn', '--act_fn', type=str, default=None)
+0536:     parser.add_argument('-add_bias', '--add_bias', action='store_true')
+0537:     parser.add_argument('-max_length', '--max_length', type=int, help=512, default=512)
+0538:     parser.add_argument('-nt', '--use_normalized_template', action='store_true')
+0539:     parser.add_argument('-allow_cls_grad', '--allow_cls_grad', action='store_true')
+0540:     parser.add_argument('-metric_for_best_model', '--metric_for_best_model', type=str, default="accuracy")
+0541:     parser.add_argument('-dtype', '--dtype', type=str, default="bfloat16" if device == "cuda" else "float32")
+
+PyReFT forward signature:
+(base, sources: Optional[List] = None, unit_locations: Optional[Dict] = None, source_representations: Optional[Dict] = None, subspaces: Optional[List] = None, labels: Optional[torch.LongTensor] = None, output_original_output: Optional[bool] = False, return_dict: Optional[bool] = None, use_cache: Optional[bool] = None)

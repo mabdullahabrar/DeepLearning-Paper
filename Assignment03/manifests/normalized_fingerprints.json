@@ -1,0 +1,47 @@
+{
+    "HDFS_train": {
+        "samples": 2700,
+        "sha256": "007c59c56de642fb172a7d84a6abdf246776babefa8476ec5932e3665bd9b39e",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    },
+    "HDFS_val": {
+        "samples": 300,
+        "sha256": "b207ff8dd0a0f53d1a96e8282cb573e8ab28f49d7780c2080f90408cd30d071e",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    },
+    "HDFS_test": {
+        "samples": 3000,
+        "sha256": "f7b955499381570367d319c74429c8482264b1fe37e34afe92686f94b7967974",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    },
+    "BGL_train": {
+        "samples": 2700,
+        "sha256": "1c66288490b181b3ab924e056d146a2fdc16ef45a5b11be395e1fe9600d357c5",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    },
+    "BGL_val": {
+        "samples": 300,
+        "sha256": "8642cf4cca94097ac94d7b4200a17e431dc6621fb326f081f762b5e19c7abb29",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    },
+    "BGL_test": {
+        "samples": 3000,
+        "sha256": "60366529df0a2b2904ac92a51d2207867f9b02712f8faabba6945fdbfc90fab7",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    },
+    "MULTI_train": {
+        "samples": 2700,
+        "sha256": "efd174c7e1928807fa448450ecbd3572ac61a1361da54814991d2e8c2182d19d",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    },
+    "MULTI_val": {
+        "samples": 300,
+        "sha256": "0a332c9ab396c46b2af6e64a6c0a61e9497fdb6e8db1eb50bcad5da6faeb9139",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    },
+    "Spirit_test": {
+        "samples": 3000,
+        "sha256": "da8edc34d4432b6627a9a796e67700c4e55db72c5439262f1483646077c3c34a",
+        "normalization_config_sha256": "95d24881618b3a716cd0cf8701375984e12331e946f87d3d488747e7e0672a35"
+    }
+}
