@@ -73,6 +73,19 @@ Open the baseline or improved notebook in Colab with a GPU. Review data and Driv
 
 Single seed, one unseen target, controlled 10% anomaly prevalence, severe Spirit truncation, unresolved baseline parity and validation/checkpoint discrepancies. The hypothesis is partially supported; statistical significance and superiority over the published paper are not established.
 
+## Research Team
+
+| Researcher | Affiliation |
+|---|---|
+| Muhammad Abdullah Abrar | Bahria University Islamabad |
+| Shehryar Zafar | Bahria University Islamabad |
+
+**Course:** Deep Learning (AIC 401)
+
+**Supervisor:** Ma'am Nabeela Bibi
+
+**Academic Session:** Fall 2026
+
 ## Credits
 
 Academic reproduction and extension of Lim, Zhu and Pang (PAKDD 2025): [paper](https://doi.org/10.1007/978-981-96-8298-0_26) · [original code](https://github.com/mala-lab/LogADReft). Data: [Le and Zhang, Zenodo 8115559](https://zenodo.org/records/8115559). Adaptation: [ReFT](https://arxiv.org/abs/2404.03592). AI assistance is disclosed in the manuscript.
