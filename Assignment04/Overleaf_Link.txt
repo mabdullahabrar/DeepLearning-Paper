@@ -1,0 +1,30 @@
+BAHRIA UNIVERSITY, ISLAMABAD H-11 CAMPUS
+Department of Computer Science
+
+Course: Deep Learning (AIC 401)
+Assignment 04: Final Research Paper and Presentation
+
+Research Title:
+Improving Cross-Dataset Generalization in Parameter-Efficient
+Log Anomaly Detection through Semantic Normalization and
+Multi-Source Training
+
+Submitted To:
+Ma'am Nabeela Bibi
+
+Submitted By:
+Muhammad Abdullah Abrar (01-134232-223)
+Shehryar Zafar (01-134232-236)
+
+Class: BSCS 7A
+
+Overleaf Project Link:
+https://www.overleaf.com/project/6b20e822d94ed1eeab5aa070/share#b550adec756ffd14c190df5e203b9b7f7f7ecc4e32c29063
+
+Access Permission: Anyone with the link (Viewer)
+
+The Overleaf project contains the complete LaTeX source code,
+research manuscript, experimental figures, tables and references.
+
+The editable LaTeX source is also provided separately as a ZIP
+file in the final submission package.

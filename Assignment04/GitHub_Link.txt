@@ -1,0 +1,8 @@
+Project: Improving Cross-Dataset Generalization in
+Parameter-Efficient Log Anomaly Detection
+
+GitHub Repository:
+https://github.com/mabdullahabrar/DeepLearning-Paper
+
+Improved Implementation:
+https://github.com/mabdullahabrar/DeepLearning-Paper/tree/main/Assignment03
