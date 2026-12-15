@@ -51,7 +51,9 @@ The final audit records 79 passed checks; this does not establish complete scien
 ```bibtex
 @misc{abrar2026logad,
   author = {Abrar, Muhammad Abdullah and Zafar, Shehryar},
-  title = {Improving Cross-Dataset Generalization in Parameter-Efficient Log Anomaly Detection through Semantic Normalization and Multi-Source Training},
+  title = {Improving Cross-Dataset Generalization in
+           Parameter-Efficient Log Anomaly Detection through
+           Semantic Normalization and Multi-Source Training},
   year = {2026},
   howpublished = {Undergraduate research project, Bahria University Islamabad},
   url = {https://github.com/mabdullahabrar/DeepLearning-Paper}
